@@ -1,0 +1,86 @@
+
+<style>
+   .cart-page {
+      width: 100%;
+      border: 1px solid;
+      display: flex;
+      justify-content: center;
+   }
+   .cart__page--container {
+      margin: 0 auto;
+      border: 1px solid ;
+      width: 60%;
+   }
+</style>
+<section class="cart-page" >
+   <div class="cart__page--container">
+
+      <h1 class="cartt-title">Your Cart</h1>
+      {% if cart.item_count == 0 %} 
+         <p class="cart-empty-message">Your cart is currently empty.</p>
+         <div>
+            <a href="{{ routes.all_products_collection_url }}" class="cart-continue-btn">bbbbb</a>
+         </div>
+   {% comment %}    {% endif %} {% endcomment %}
+      {% else %}
+      <form action="{{ routes.cart_url }}" method="post"> 
+         <table class="cart-table" >
+            <thead>
+               <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Total</th>
+                  <th></th>
+               </tr>
+            </thead>
+            <tbody>
+               {% for item in cart.items %}
+                  
+                  {% comment %} <div class="" > 
+                     <img src="{{ item.image |  image_url: 'small' }}" alt="" style="width: 100px; height: auto">
+                  </div> 
+    {% endcomment %}
+                  <tr>
+                     <td>
+                        <div class="cart-product-info">
+                           {% if item.image %}
+                              <img src="{{ item.image |  image_url: 'small'  }}" alt="{{ item.title }}" style="width: 100px; height: auto">
+                           {% endif %}
+                           <div class="container">
+                              <div class="cart-product-title">{{ item.product.title }}</div>
+                              {% if  item.variant.title != "Default Title" %}
+                                 <div class="cart-product-variant">{{ item.variant.title }}</div>
+                              {% endif %}
+                           </div>
+                        </div>
+                     </td>
+                     <td>{{ item.price | money }}</td>
+                     {% comment %} <td><input type="number" name="updates[]" value="{{ item.quantity }}" id=""></td> {% endcomment %}
+                      <td><div>{{ item.quantity }}</div></td>
+                     <td> {{ item.line_price | money }}</td>
+                     <td><a href="{{ item.url_to_remove }}">remove</a></td>
+                  </tr>
+               {% endfor %}
+            </tbody>
+         </table>
+   
+         <div class="cart-ations">
+            <a href="{{ routes.all_products_collection_url }}"></a>
+            {% comment %} <button type="submit">Update Cart</button> {% endcomment %}
+         </div>
+      </form>
+   
+      <div class="cart-subtutorial">
+         <strong>Subtotorial:</strong> {{ cart.total_price | money }}
+      </div>
+   
+      <div class="cart-checkout">
+         {% comment %} <a href="{{ routes.checkout_url }}">Checkout</a> {% endcomment %}
+         <a href="/checkout">Checkout</a>
+      </div>
+   
+      {% endif %}
+   </div>
+
+</section>

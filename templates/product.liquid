@@ -1,0 +1,65 @@
+
+
+<style>
+   :root {
+   --theme-color: #007aff;
+   --light-gray: rgba(128, 128, 128, 0.667);
+   --product-card-bg: #eaeaea;
+   --dark-on-menu: rgba(0, 0, 0, 0.519);
+}
+   .product__card {
+      width: 100%;
+      max-width: 300px;
+      height: 500px;
+     /*  border: 1px solid black; */
+      /*  min-width: calc((100% / 3) - 20px); */
+      /* height: 100%; */
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--product-card-bg);
+      border-radius: 10px;
+      margin-inline: 10px;
+      scroll-snap-align: center;
+      scroll-snap-stop: always; 
+      user-select: none;
+   }
+
+  button {
+   width: 100%;
+   border: 2px solid var(--theme-color);
+   padding: 5px;
+   transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+   color: white;
+   background-color: var(--theme-color);
+   cursor: pointer;
+}
+
+button:active {
+   background-color: white;
+   color: white;
+}
+</style>
+
+<div class="product">
+
+   <div class="product__card">
+      <h3>{{ product.title }}</h3>
+      <figure>
+         <img src="{{ product.featured_image | image_url: width: 800 }}" alt="Product Image">
+      </figure>
+      <p>Price: {{ product.price | money }}</p>
+      {% comment %} <p>{{ product.description }}</p> {% endcomment %}
+   {% form "product", product %}  
+         <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+         <button type="submit">Add To Cart</button>
+   {% endform %} 
+   </div>
+  
+
+</div>
